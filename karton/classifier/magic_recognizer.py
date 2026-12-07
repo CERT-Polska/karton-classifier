@@ -44,6 +44,7 @@ ARCHIVE_ASSOC = {
     "xz": ["XZ compressed data"],
     "zip": [ZIP_MAGIC],
     "zlib": ["zlib compressed data"],
+    "zst": ["Zstandard compressed data"],
     "lzh": ["  LHa (2.x) archive data", "  LHa 2.x? archive data"],
 }
 ARCHIVE_EXTENSIONS = {
@@ -64,6 +65,7 @@ ARCHIVE_EXTENSIONS = {
     "xz",
     "zip",
     "zlib",
+    "zst",
 }
 
 # Java / Android
