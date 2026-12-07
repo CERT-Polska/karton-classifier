@@ -322,6 +322,29 @@ class TestClassifier(KartonTestCase):
         )
         self.assertTasksEqual(res, [expected])
 
+    def test_process_archive_zst(self):
+        resource = mock_resource("archive.zst")
+        magic = self.magic_from_content(resource.content)
+        res = self.run_task(mock_task(resource))
+
+        expected = Task(
+            headers={
+                "type": "sample",
+                "stage": "recognized",
+                "origin": "karton.classifier",
+                "quality": "high",
+                "kind": "archive",
+                "mime": ANY,
+                "extension": "zst",
+            },
+            payload={
+                "sample": resource,
+                "tags": ["archive:zst"],
+                "magic": magic,
+            },
+        )
+        self.assertTasksEqual(res, [expected])
+
     def test_process_archive_zlib(self):
         resource = mock_resource("archive.zlib")
         magic = self.magic_from_content(resource.content)
